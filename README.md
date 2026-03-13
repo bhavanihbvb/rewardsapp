@@ -1,73 +1,66 @@
-# Welcome to your Lovable project
+# Waste to Rewards
 
-## Project info
+♻️ **Smart Waste Management for a Greener Tomorrow**
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Waste to Rewards is a full-stack, AI-powered web application designed to encourage eco-friendly habits through gamification and machine learning waste classification. It features three interconnected dashboards catering to different roles in the waste management ecosystem.
 
-## How can I edit this code?
+## 🏗️ Architecture & Technical Stack
 
-There are several ways of editing your application.
+The application is built entirely on a modern frontend stack, using local ML models for real-time processing without backend latency.
 
-**Use Lovable**
+### Core Technologies
+- **Framework**: React 18, Vite, TypeScript
+- **Styling**: Tailwind CSS, shadcn/ui (Radix UI primitives)
+- **Routing**: React Router DOM (v6)
+- **Data Visualization**: Recharts (for analytics and telemetry data)
+- **Icons**: Lucide React
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Artificial Intelligence & Machine Learning
+- **Engine**: TensorFlow.js (`@tensorflow/tfjs`) running entirely in-browser.
+- **Model**: MobileNet v2 (`@tensorflow-models/mobilenet`)
+- **Implementation**: The app loads the MobileNet model into the user's browser, requesting a live media stream (Webcam) or parsing an uploaded image. It processes the image tensor directly on the edge device to classify the object.
+- **Custom Mapping Layer**: The application maps the 1,000+ ImageNet classes returned by MobileNet down into our 5 core waste categories (`plastic`, `glass`, `metal`, `cardboard`, `paper`) using a custom semantic mapping algorithm for high accuracy.
 
-Changes made via Lovable will be committed automatically to this repo.
+### IoT Sensor Simulation (Telemetry)
+The application leverages advanced state management to simulate hardware endpoints (smart bins).
+- Simulates Ultrasonic (UI-2) sensors for proximity/drop detection.
+- Simulates Load Cell (W-4) sensors for weight fluctuation detection.
+- Uses `setInterval` loops inside React `useEffect` hooks to simulate live telemetry data streaming to the Authentication Dashboard.
 
-**Use your preferred IDE**
+## 📱 Dashboards
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. **User Dashboard (`/dashboard`)**
+   - Implements Gamification logic (Points to next rank algorithms).
+   - Local state management for dynamically greeting the authenticated user.
+   - Recharts implementation for visualizing historical point earnings.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+2. **Authentication / Ops Dashboard (`/auth-dashboard`)**
+   - Live view of fleet telemetry.
+   - Renders a complex data table featuring simulated IoT bins.
+   - Includes state-driven UI for "Warning" and "Critical" bin fill limits, simulating real-time dispatch events.
 
-Follow these steps:
+3. **Global Admin Dashboard (`/admin-dashboard`)**
+   - High-level system analytics.
+   - Utilizes advanced `AreaChart` and `BarChart` from Recharts to visualize user acquisition over time and aggregate waste processing.
+   - Renders a mock geographic activity map using CSS animations.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## 🚀 Getting Started Locally
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/bhavanihbvb/rewardsapp.git
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+4. Access the web application at `http://localhost:8080`.
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🌐 Deployment
+The application is pre-configured for instant deployment on Vercel. 
+- Build step: `npm run build` (generates static assets via Vite)
+- Live Demo: [https://rewardsapp-zeta.vercel.app](https://rewardsapp-zeta.vercel.app)
